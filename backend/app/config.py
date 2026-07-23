@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
+import os
 
 class Settings(BaseSettings):
     database_url: str
@@ -11,8 +11,11 @@ class Settings(BaseSettings):
     )
 
     @property
-    def cors_origin_list(self) -> list[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+    def cors_origin_list(self):
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
+print("OS DATABASE_URL =", os.getenv("DATABASE_URL"))
 
 settings = Settings()
+
+print("SETTINGS DATABASE_URL =", settings.database_url)
